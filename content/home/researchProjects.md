@@ -13,7 +13,7 @@ date_format = "Jan 2006"
   <span style="font-size: 0.95em; color: #555;">Major Project of the National Social Science Fund of China (No. 26ZDA032)</span></p></li>
 
   <li><p style="margin-bottom: 1em;">Research on Financial Digitalization and Financial Risk Governance<br>
-  <span style="font-size: 0.95em; color: #555;">Key Project of the National Social Science Fund of China (No. 24AZD019); final rating: Excellent</span></p></li>
+  <span style="font-size: 0.95em; color: #555;">Key Project of the National Social Science Fund of China (No. 24AZD019); <em>rated: Excellent</em></span></p></li>
 
   <li><p style="margin-bottom: 1em;">Statistical Monitoring of Coordination between Digital Finance Empowerment and Risk<br>
   <span style="font-size: 0.95em; color: #555;">General Project of the National Social Science Fund of China (No. 24BTJ039)</span></p></li>
