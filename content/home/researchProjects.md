@@ -23,11 +23,6 @@ date_format = "Jan 2006"
   
   <li><p style="margin-bottom: 1em;">Research on Insurance Asset Allocation Based on Green Development<br>
   <span style="font-size: 0.95em; color: #555;">General Program of the National Natural Science Foundation of China (No. 72371256)</span></p></li>
-  <li><p style="margin-bottom: 1em;">Research on the Crowding-Out Effect of Corporate Financialization on R&D Innovation and Its Motivation<br>
-  <span style="font-size: 0.95em; color: #555;">General Project of the National Social Science Fund of China (No. 21CTJ013)</span></p></li>
- 
-  <li><p style="margin-bottom: 1em;">Statistical Monitoring of Systemic Risks Induced by Corporate Financialization<br>
-  <span style="font-size: 0.95em; color: #555;">Youth Project of the National Social Science Fund of China (No. 21CTJ014)</span></p></li>
 
 </ul>
 
