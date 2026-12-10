@@ -19,6 +19,9 @@ date_format = "Jan 2006"
 #   Begin/end multi-line descriptions with 3 quotes `"""`.
 
 +++
+CFRN Young Financial Scholars Annual Conference<br>
+<span style="font-size: 0.95em; color: #555;">Shenzhen 2026</span></p></li>
+
 Young Economists Forum<br>
 <span style="font-size: 0.95em; color: #555;">Guangzhou 2026</span></p></li>
 
