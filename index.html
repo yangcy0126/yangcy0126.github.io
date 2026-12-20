@@ -225,14 +225,12 @@
 
 body.dark .home-section a:not(.btn),
 body.dark .award-certificate-trigger,
-body.dark .award-certificate-preview-actions a {
+body.dark .award-certificate-preview-actions button {
   color: #8ac4ff;
 }
 
 body.dark .home-section a:not(.btn):hover,
-body.dark .home-section a:not(.btn):focus-visible,
-body.dark .award-certificate-preview-actions a:hover,
-body.dark .award-certificate-preview-actions a:focus-visible {
+body.dark .home-section a:not(.btn):focus-visible {
   color: #b7dcff;
 }
 
@@ -247,13 +245,14 @@ body.dark .publication-citation > span {
 }
 
 body.dark .award-certificate-trigger,
-body.dark .award-certificate-preview-actions a {
+body.dark .award-certificate-preview-actions button {
   border-color: #8ac4ff;
 }
 
 body.dark .award-certificate-trigger:hover,
 body.dark .award-certificate-trigger:focus,
-body.dark .award-certificate-preview-actions a.is-active {
+body.dark .award-certificate-preview-actions button:enabled:hover,
+body.dark .award-certificate-preview-actions button:focus-visible {
   border-color: #8ac4ff;
   background: #8ac4ff;
   color: #1f2933;
@@ -419,7 +418,8 @@ body.dark .language-switcher .language-switcher-option:focus {
   border: 1px solid rgba(0, 86, 162, 0.35);
   border-radius: 999px;
   color: #0056A2;
-  cursor: help;
+  background: transparent;
+  cursor: pointer;
   font-size: 0.66rem;
   font-weight: 600;
   line-height: 1.35;
@@ -439,28 +439,18 @@ body.dark .language-switcher .language-switcher-option:focus {
 
 .award-certificate-preview {
   position: fixed;
-  top: 6.25rem;
-  right: 2rem;
+  top: 52%;
+  right: calc(100% - var(--award-edge) + 2rem);
+  transform: translateY(-50%);
   z-index: 1050;
-  display: flex;
-  width: min(42vw, 540px);
-  height: min(72vh, 700px);
-  flex-direction: column;
+  width: min(540px, calc(var(--award-edge) - 3rem));
   overflow: hidden;
   border: 1px solid rgba(33, 37, 41, 0.16);
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-.award-certificate-preview.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .award-certificate-preview-header {
@@ -477,31 +467,62 @@ body.dark .language-switcher .language-switcher-option:focus {
 
 .award-certificate-preview-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  align-items: center;
   gap: 0.35rem;
 }
 
-.award-certificate-preview-actions a {
-  padding: 0.12rem 0.45rem;
+.award-certificate-preview-actions button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 1px solid rgba(0, 86, 162, 0.35);
-  border-radius: 999px;
+  border-radius: 50%;
+  background: transparent;
   color: #0056A2;
-  font-size: 0.72rem;
-  line-height: 1.35;
-  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.award-certificate-preview-actions a.is-active {
+.award-certificate-preview-actions button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.award-certificate-preview-actions button:enabled:hover,
+.award-certificate-preview-actions button:focus-visible {
   background: #0056A2;
   color: #fff;
 }
 
-.award-certificate-preview iframe {
+.award-certificate-preview-actions output {
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.award-certificate-page {
+  display: flex;
   width: 100%;
-  flex: 1;
-  border: 0;
-  background: #f8f9fa;
+  aspect-ratio: 1 / 1.414;
+  max-height: min(64vh, 635px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #eef0f2;
+}
+
+.award-certificate-page img {
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: auto;
+  pointer-events: none;
+}
+
+body.dark .award-certificate-page {
+  background: #141b22;
 }
 
 body.dark .award-certificate-preview {
@@ -516,12 +537,35 @@ body.dark .award-certificate-preview-header {
 }
 
 @media (max-width: 991.98px), (hover: none) {
-  .award-certificate-preview {
-    display: none;
+  #certificate-preview:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.5);
   }
 
+  .award-certificate-preview {
+    position: static;
+    transform: none;
+    width: min(94vw, 540px);
+  }
+
+  .award-certificate-preview-header {
+    padding: 0.4rem 0.55rem;
+  }
+
+  .award-certificate-preview-actions button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media print {
+  #certificate-preview,
   .award-certificate-trigger {
-    cursor: pointer;
+    display: none !important;
   }
 }
 </style>
@@ -1421,20 +1465,20 @@ body.dark .award-certificate-preview-header {
       
         <div class="card experience course">
           <div class="card-body">
-              <p class="award-certificate-item">Liu Shibai Economics Award, 2026 <span class="award-certificate-trigger" data-pdf="files/awards/liu-shibai-economics-award-2026.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
-<p class="award-certificate-item">Best Paper Award (First Prize), China Finance Annual Conference, 2026 <span class="award-certificate-trigger" data-pdf="files/awards/china-finance-annual-conference-best-paper-first-prize-2026.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
-<p class="award-certificate-item">Best Paper Award, China Fintech Research Conference, 2026 <span class="award-certificate-trigger" data-pdf="files/awards/cftrc-2026-best-paper-award.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
+              <p class="award-certificate-item">Liu Shibai Economics Award, 2026 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/liu-shibai-economics-award-2026.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
+<p class="award-certificate-item">Best Paper Award (First Prize), China Finance Annual Conference, 2026 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/china-finance-annual-conference-best-paper-first-prize-2026.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
+<p class="award-certificate-item">Best Paper Award, China Fintech Research Conference, 2026 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/cftrc-2026-best-paper-award.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
 <p>Outstanding Ph.D. Graduate, Sun Yat-sen University, 2026</p>
-<p class="award-certificate-item">Job Market Star, China Economic Annual Conference, 2025 <span class="award-certificate-trigger" data-pdf="files/awards/china-economics-annual-conference-job-market-star-2025.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
-<p class="award-certificate-item">Global Top 100 Young Economists (5 years or less), RePEc/IDEAS, 2025 <span class="award-certificate-trigger" data-pdf="files/awards/repec-ideas-young-economists-2025.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
-<p class="award-certificate-item">China Excellent Young Scholar Paper Award in Finance, 2025 <span class="award-certificate-trigger" data-pdf="files/awards/china-excellent-young-scholar-paper-finance-2025.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
+<p class="award-certificate-item">Job Market Star, China Economic Annual Conference, 2025 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/china-economics-annual-conference-job-market-star-2025.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
+<p class="award-certificate-item">Global Top 100 Young Economists (5 years or less), RePEc/IDEAS, 2025 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/repec-ideas-young-economists-2025.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
+<p class="award-certificate-item">China Excellent Young Scholar Paper Award in Finance, 2025 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/china-excellent-young-scholar-paper-finance-2025.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
 <p>Top-ranked Paper, The 13th Guangdong Provincial Award for Excellence in Financial Research, 2025</p>
-<p class="award-certificate-item">Outstanding Paper Award, Conference on Financial Systems Engineering and Risk Management, 2025 <span class="award-certificate-trigger" data-pdf="files/awards/fserm-2025-high-quality-paper-award.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
+<p class="award-certificate-item">Outstanding Paper Award, Conference on Financial Systems Engineering and Risk Management, 2025 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/fserm-2025-high-quality-paper-award.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
 <p>Outstanding Paper Award, Conference on Big Data, Artificial Intelligence, and FinTech, 2025</p>
-<p class="award-certificate-item">Outstanding Paper Award, CSOOPEM Quantitative Finance and Insurance Annual Conference, 2024 <span class="award-certificate-trigger" data-pdf="files/awards/quantitative-finance-insurance-2024-outstanding-paper-award.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
+<p class="award-certificate-item">Outstanding Paper Award, CSOOPEM Quantitative Finance and Insurance Annual Conference, 2024 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/quantitative-finance-insurance-2024-outstanding-paper-award.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
 <p>Sun Yat-sen University President's Scholarship, 2024</p>
-<p class="award-certificate-item">National Scholarship for Doctoral Students, 2024 <span class="award-certificate-trigger" data-pdf="files/awards/doctoral-national-scholarship-2024.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
-<p class="award-certificate-item">National Scholarship for Master Students, 2021 <span class="award-certificate-trigger" data-pdf="files/awards/masters-national-scholarship-2021.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
+<p class="award-certificate-item">National Scholarship for Doctoral Students, 2024 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/doctoral-national-scholarship-2024.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
+<p class="award-certificate-item">National Scholarship for Master Students, 2021 <button type="button" class="award-certificate-trigger" aria-controls="certificate-preview" aria-expanded="false" data-preview="files/awards/masters-national-scholarship-2021.jpg" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</button></p>
 
           </div>
         </div>
@@ -2313,157 +2357,113 @@ body.dark .award-certificate-preview-header {
 }());
 </script>
 
+
+
+
+
+<div id="certificate-preview" hidden>
+  <div class="award-certificate-preview" role="group" aria-labelledby="certificate-heading">
+    <div class="award-certificate-preview-header">
+      <span id="certificate-heading">Certificate</span>
+      <div class="award-certificate-preview-actions">
+        <button type="button" title="Zoom out" aria-label="Zoom out"><i class="fas fa-minus" aria-hidden="true"></i></button>
+        <output aria-live="polite">100%</output>
+        <button type="button" title="Zoom in" aria-label="Zoom in"><i class="fas fa-plus" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="award-certificate-page"><img alt="" draggable="false"></div>
+  </div>
+</div>
+
 <script>
 (function () {
-  if (window.__awardCertificatePreviewInitialized) {
-    return;
+  var layer = document.getElementById("certificate-preview");
+  var panel = layer.querySelector(".award-certificate-preview");
+  var page = panel.querySelector(".award-certificate-page");
+  var image = page.querySelector("img");
+  var buttons = panel.querySelectorAll("button");
+  var percent = panel.querySelector("output");
+  var desktop = window.matchMedia("(min-width: 992px) and (hover: hover)");
+  var active, hideTimer, zoom;
+
+  function positionPanel() {
+    if (!active) return;
+    var edge = active.parentElement.getBoundingClientRect().left;
+    panel.style.setProperty("--award-edge", edge + "px");
   }
 
-  window.__awardCertificatePreviewInitialized = true;
+  window.addEventListener("resize", positionPanel);
+  image.addEventListener("load", function () {
+    page.style.aspectRatio = image.naturalWidth + " / " + image.naturalHeight;
+    image.hidden = false;
+  });
 
-  function parseEntries(trigger) {
-    var list = trigger.getAttribute("data-pdfs");
-    if (list) {
-      return list.split(";").map(function (item) {
-        var parts = item.split("|");
-        return {
-          label: parts.shift(),
-          url: parts.join("|")
-        };
-      }).filter(function (entry) {
-        return entry.url;
-      });
-    }
-
-    var url = trigger.getAttribute("data-pdf");
-    return url ? [{ label: "PDF", url: url }] : [];
+  function setZoom(value) {
+    
+    var x = (page.scrollLeft + page.clientWidth / 2) / page.scrollWidth;
+    var y = (page.scrollTop + page.clientHeight / 2) / page.scrollHeight;
+    zoom = value;
+    image.style.maxWidth = image.style.maxHeight = zoom + "%";
+    percent.textContent = zoom + "%";
+    buttons[0].disabled = zoom <= 50;
+    buttons[1].disabled = zoom >= 300;
+    page.scrollLeft = x * page.scrollWidth - page.clientWidth / 2;
+    page.scrollTop = y * page.scrollHeight - page.clientHeight / 2;
   }
 
-  function createPanel() {
-    var panel = document.createElement("div");
-    var isChinese = /^zh/i.test(document.documentElement.lang || "");
-    panel.className = "award-certificate-preview";
-    panel.setAttribute("aria-hidden", "true");
-    panel.innerHTML = [
-      '<div class="award-certificate-preview-header">',
-      "<span>" + (isChinese ? "获奖证书" : "Certificate") + "</span>",
-      '<div class="award-certificate-preview-actions"></div>',
-      "</div>",
-      '<iframe title="' + (isChinese ? "获奖证书预览" : "Award certificate preview") + '" loading="lazy"></iframe>'
-    ].join("");
-    document.body.appendChild(panel);
-    return panel;
+  function hide() {
+    clearTimeout(hideTimer);
+    if (!active) return;
+    active.setAttribute("aria-expanded", "false");
+    if (panel.contains(document.activeElement)) active.focus({preventScroll: true});
+    layer.hidden = true;
+    active = null;
   }
 
-  function initAwardCertificatePreview() {
-    var triggers = Array.prototype.slice.call(document.querySelectorAll(".award-certificate-trigger[data-pdf], .award-certificate-trigger[data-pdfs]"));
-    if (!triggers.length) {
-      return;
-    }
+  function scheduleHide() {
+    clearTimeout(hideTimer);
+    if (desktop.matches) hideTimer = setTimeout(hide, 500);
+  }
 
-    var panel = createPanel();
-    var frame = panel.querySelector("iframe");
-    var actions = panel.querySelector(".award-certificate-preview-actions");
-    var hideTimer = null;
-    var hoverQuery = window.matchMedia("(hover: hover)");
+  function show(trigger) {
+    clearTimeout(hideTimer);
+    if (active === trigger) return;
+    if (active) active.setAttribute("aria-expanded", "false");
+    active = trigger;
+    trigger.setAttribute("aria-expanded", "true");
+    image.alt = trigger.parentElement.firstChild.textContent.trim();
+    image.hidden = true;
+    image.src = trigger.dataset.preview;
+    layer.hidden = false;
+    positionPanel();
+    setZoom(100);
+  }
 
-    function setActiveUrl(url) {
-      if (frame.getAttribute("src") !== url) {
-        frame.setAttribute("src", url);
-      }
-
-      Array.prototype.forEach.call(actions.querySelectorAll("a"), function (link) {
-        link.classList.toggle("is-active", link.getAttribute("href") === url);
-      });
-    }
-
-    function show(trigger) {
-      var entries = parseEntries(trigger);
-      if (!entries.length) {
-        return;
-      }
-
-      window.clearTimeout(hideTimer);
-      actions.innerHTML = "";
-      entries.forEach(function (entry, index) {
-        var link = document.createElement("a");
-        link.href = entry.url;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = entry.label || "PDF";
-        link.addEventListener("mouseenter", function () {
-          setActiveUrl(entry.url);
-        });
-        link.addEventListener("focus", function () {
-          setActiveUrl(entry.url);
-        });
-        link.addEventListener("click", function (event) {
-          event.stopPropagation();
-        });
-        actions.appendChild(link);
-        if (index === 0) {
-          setActiveUrl(entry.url);
-        }
-      });
-
-      panel.classList.add("is-visible");
-      panel.setAttribute("aria-hidden", "false");
-    }
-
-    function hide() {
-      panel.classList.remove("is-visible");
-      panel.setAttribute("aria-hidden", "true");
-    }
-
-    function scheduleHide() {
-      window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(hide, 160);
-    }
-
-    triggers.forEach(function (trigger) {
-      trigger.setAttribute("tabindex", "0");
-      trigger.setAttribute("role", "link");
-      trigger.addEventListener("mouseenter", function () {
-        show(trigger);
-      });
-      trigger.addEventListener("focus", function () {
-        show(trigger);
-      });
-      trigger.addEventListener("mouseleave", scheduleHide);
-      trigger.addEventListener("blur", scheduleHide);
-      trigger.addEventListener("click", function () {
-        var entries = parseEntries(trigger);
-        if (entries.length && !hoverQuery.matches) {
-          window.open(entries[0].url, "_blank", "noopener");
-        }
-      });
-      trigger.addEventListener("keydown", function (event) {
-        var entries = parseEntries(trigger);
-        if (entries.length && (event.key === "Enter" || event.key === " ")) {
-          event.preventDefault();
-          window.open(entries[0].url, "_blank", "noopener");
-        }
-      });
+  document.querySelectorAll(".award-certificate-trigger").forEach(function (trigger) {
+    trigger.addEventListener("mouseenter", function () {
+      if (desktop.matches) show(trigger);
     });
-
-    panel.addEventListener("mouseenter", function () {
-      window.clearTimeout(hideTimer);
+    trigger.addEventListener("mouseleave", scheduleHide);
+    trigger.addEventListener("click", function (event) {
+      show(trigger);
+      if (event.detail === 0) buttons[0].focus({preventScroll: true});
     });
-    panel.addEventListener("mouseleave", scheduleHide);
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        hide();
-      }
-    });
-  }
+  });
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAwardCertificatePreview);
-  } else {
-    initAwardCertificatePreview();
-  }
+  buttons[0].addEventListener("click", function () { setZoom(zoom - 25); });
+  buttons[1].addEventListener("click", function () { setZoom(zoom + 25); });
+  panel.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+  panel.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+  panel.addEventListener("mouseleave", scheduleHide);
+  document.addEventListener("click", function (event) {
+    if (active && !panel.contains(event.target) && !active.contains(event.target)) hide();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") hide();
+  });
 }());
 </script>
+
 
 
 
