@@ -9,7 +9,7 @@ date_format = "Jan 2006"
 
 +++
 
-<p>Liu Shibai Economics Award, 2026</p>
+<p class="award-certificate-item">Liu Shibai Economics Award, 2026 <span class="award-certificate-trigger" data-pdf="files/awards/liu-shibai-economics-award-2026.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
 
 <p class="award-certificate-item">Best Paper Award (First Prize), China Finance Annual Conference, 2026 <span class="award-certificate-trigger" data-pdf="files/awards/china-finance-annual-conference-best-paper-first-prize-2026.pdf" title="Preview certificate PDF" aria-label="Preview certificate PDF">PDF</span></p>
 
